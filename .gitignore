@@ -1,0 +1,8 @@
+.build/
+dist/
+.env.release
+*.dmg
+*.zip
+.DS_Store
+Resources/AppIcon.iconset/
+.swiftpm/
