@@ -1,3 +1,4 @@
+import AppKit
 import Combine
 import Foundation
 
@@ -11,34 +12,55 @@ enum FocusPhase {
 final class TimerViewModel: ObservableObject {
     static let shared = TimerViewModel()
 
-    static let focusDuration: TimeInterval = 45 * 60
-
     @Published private(set) var phase: FocusPhase = .idle
-    @Published private(set) var remaining: TimeInterval = focusDuration
+    @Published private(set) var remaining: TimeInterval = FocusDurationOption.defaultOption.seconds
     @Published private(set) var dotVisible = true
+    @Published var selectedDuration: FocusDurationOption = .defaultOption
+    @Published private(set) var lastFinishMessage: String?
 
+    private var sessionDuration: TimeInterval = FocusDurationOption.defaultOption.seconds
     private var endDate: Date?
     private var countdownTicker: AnyCancellable?
     private var blinkTicker: AnyCancellable?
     private var blinkEndTask: Task<Void, Never>?
 
+    private let sessions = SessionStore.shared
+
     var displayMinutes: Int {
-        guard phase == .running else { return 45 }
+        guard phase == .running else { return selectedDuration.minutes }
         if remaining <= 0 { return 0 }
         return Int(ceil(remaining / 60))
     }
 
-    var progress: Double {
-        let elapsed = Self.focusDuration - remaining
-        return min(1, max(0, elapsed / Self.focusDuration))
+    var progressPercent: Int {
+        guard sessionDuration > 0 else { return 0 }
+        let elapsed = sessionDuration - remaining
+        return min(100, max(0, Int((elapsed / sessionDuration) * 100)))
+    }
+
+    var endTimeText: String? {
+        guard let endDate, phase == .running else { return nil }
+        return endDate.formatted(date: .omitted, time: .shortened)
     }
 
     func start() {
         guard phase == .idle else { return }
-        remaining = Self.focusDuration
+        sessionDuration = selectedDuration.seconds
+        remaining = sessionDuration
         endDate = Date().addingTimeInterval(remaining)
         phase = .running
+        lastFinishMessage = nil
+        FocusNotifications.resetMilestones()
+        FocusNotifications.notifySessionStarted(
+            minutes: selectedDuration.minutes,
+            message: MicroCopy.randomStart()
+        )
         startCountdownTicker()
+    }
+
+    func start(with duration: FocusDurationOption) {
+        selectedDuration = duration
+        start()
     }
 
     func handleTap() {
@@ -58,9 +80,10 @@ final class TimerViewModel: ObservableObject {
         stopCountdownTicker()
         stopBlinkTicker()
         endDate = nil
-        remaining = Self.focusDuration
+        remaining = selectedDuration.seconds
         dotVisible = true
         phase = .idle
+        FocusNotifications.resetMilestones()
     }
 
     private func startCountdownTicker() {
@@ -79,6 +102,7 @@ final class TimerViewModel: ObservableObject {
 
     private func tick() {
         syncRemainingFromEndDate()
+        checkMilestones()
         if remaining <= 0 {
             remaining = 0
             endDate = nil
@@ -87,7 +111,29 @@ final class TimerViewModel: ObservableObject {
         }
     }
 
+    private func checkMilestones() {
+        let minutesLeft = Int(ceil(remaining / 60))
+        if [30, 15, 5].contains(minutesLeft) {
+            FocusNotifications.notifyMilestone(minutesLeft: minutesLeft)
+        }
+    }
+
     private func beginBlinking() {
+        let message = MicroCopy.randomFinish()
+        lastFinishMessage = message
+        sessions.recordCompletedSession(durationSeconds: Int(sessionDuration))
+        objectWillChange.send()
+
+        FocusNotifications.notifySessionComplete(
+            message: message,
+            sessionsToday: sessions.sessionsCompletedToday
+        )
+
+        NSHapticFeedbackManager.defaultPerformer.perform(
+            .levelChange,
+            performanceTime: .default
+        )
+
         phase = .blinking
         dotVisible = true
 
@@ -111,7 +157,7 @@ final class TimerViewModel: ObservableObject {
         stopBlinkTicker()
         blinkEndTask = nil
         endDate = nil
-        remaining = Self.focusDuration
+        remaining = selectedDuration.seconds
         dotVisible = true
         phase = .idle
     }

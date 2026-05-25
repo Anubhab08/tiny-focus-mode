@@ -1,23 +1,22 @@
-# Focus Mode
+# Tiny focus mode
 
-A minimal macOS focus timer that lives beside the notch on your MacBook.
+A minimal macOS focus timer in your menu bar.
 
-- **Idle** — white dot; tap to start
-- **Running** — white dot + minute countdown (`45` → `0`)
-- **Done** — orange dot blinks for 3 seconds, then returns to idle
-- Tap again while running to cancel back to idle
+- **Click** the brain icon to start or cancel a focus session
+- **Right-click** for stats, duration (25 / 45 / 90 min), and quit
+- **Notifications** at 30, 15, and 5 minutes left, plus on completion
+- **Stats** — sessions today, weekly focus time, streak
 
 ## Requirements
 
 - macOS 14 or later
 - Apple Silicon Mac (arm64)
-- Notched MacBook display recommended (timer is positioned next to the notch)
 
 ## Install (users)
 
-1. Download `Focus-Mode-x.x.x.dmg` from [Releases](https://github.com/YOUR_USERNAME/focus-mode-macos/releases).
-2. Open the DMG and drag **Focus Mode** into **Applications**.
-3. Open **Focus Mode** from Applications. It runs in the menu bar (no Dock icon).
+1. Download `Tiny-focus-mode-x.x.x.dmg` from [Releases](https://github.com/YOUR_USERNAME/focus-mode-macos/releases).
+2. Open the DMG and drag **Tiny focus mode** into **Applications**.
+3. Open **Tiny focus mode** from Applications. Allow notifications when prompted.
 4. If macOS blocks the app, go to **System Settings → Privacy & Security** and click **Open Anyway**.
 
 ## Build from source
@@ -25,7 +24,7 @@ A minimal macOS focus timer that lives beside the notch on your MacBook.
 ```bash
 cd FocusMode
 ./build-app.sh
-open "dist/Focus Mode.app"
+open "dist/Tiny focus mode.app"
 ```
 
 ## Publish a release (maintainers)

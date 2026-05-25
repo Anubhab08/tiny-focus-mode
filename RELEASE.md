@@ -1,4 +1,4 @@
-# Releasing Focus Mode
+# Releasing Tiny focus mode
 
 One-time setup, then repeat for each version.
 
@@ -47,8 +47,8 @@ chmod +x scripts/*.sh build-app.sh
 ./scripts/create-dmg.sh
 
 # 3. Verify locally
-spctl -a -vv "dist/Focus Mode.app"
-open dist/Focus-Mode-*.dmg
+spctl -a -vv "dist/Tiny focus mode.app"
+open dist/Tiny-focus-mode-*.dmg
 
 # 4. Tag and push to GitHub
 git add -A
@@ -57,9 +57,9 @@ git tag v1.0.0
 git push origin main --tags
 
 # 5. Create GitHub Release (replace YOUR_USERNAME)
-gh release create v1.0.0 "dist/Focus-Mode-1.0.0.dmg" \
-  --title "Focus Mode 1.0.0" \
-  --notes "45-minute focus timer beside the notch."
+gh release create v1.0.0 "dist/Tiny-focus-mode-1.0.0.dmg" \
+  --title "Tiny focus mode 1.0.0" \
+  --notes "Tiny menu bar focus timer with stats and notifications."
 ```
 
 ## CI releases (optional)
@@ -79,6 +79,6 @@ Required GitHub repository secrets:
 ## Smoke test
 
 1. Install from the DMG on a Mac (ideally not your dev machine).
-2. Confirm the pill appears beside the notch.
-3. Tap: `45` → counts down → orange blink → idle dot.
-4. Tap while running: returns to idle dot only.
+2. Confirm the menu bar icon appears.
+3. Click: selected duration → counts down → completion flash → idle icon.
+4. Click while running: returns to idle.

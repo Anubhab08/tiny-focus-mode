@@ -5,7 +5,7 @@ cd "$(dirname "$0")"
 # shellcheck source=version.env
 source ./version.env
 
-APP_NAME="Focus Mode"
+APP_NAME="Tiny focus mode"
 PRODUCT="FocusMode"
 BUILD_DIR=".build/arm64-apple-macosx/release"
 APP_DIR="dist/${APP_NAME}.app"
@@ -40,7 +40,7 @@ cat > "${APP_DIR}/Contents/Info.plist" <<PLIST
     <key>CFBundleInfoDictionaryVersion</key>
     <string>6.0</string>
     <key>CFBundleName</key>
-    <string>Focus Mode</string>
+    <string>Tiny focus mode</string>
     <key>CFBundlePackageType</key>
     <string>APPL</string>
     <key>CFBundleShortVersionString</key>
@@ -51,6 +51,8 @@ cat > "${APP_DIR}/Contents/Info.plist" <<PLIST
     <string>AppIcon</string>
     <key>LSMinimumSystemVersion</key>
     <string>14.0</string>
+    <key>NSUserNotificationUsageDescription</key>
+    <string>Tiny focus mode notifies you at milestones and when a session completes.</string>
     <key>LSUIElement</key>
     <true/>
     <key>NSHighResolutionCapable</key>

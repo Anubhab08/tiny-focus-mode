@@ -59,14 +59,14 @@ jobs:
           EOF
           codesign --force --deep --options runtime \
             --sign "${DEVELOPER_ID_APPLICATION}" \
-            "dist/Focus Mode.app"
-          ditto -c -k --keepParent "dist/Focus Mode.app" dist/FocusMode-notarize.zip
-          xcrun notarytool submit dist/FocusMode-notarize.zip \
+            "dist/Tiny focus mode.app"
+          ditto -c -k --keepParent "dist/Tiny focus mode.app" dist/TinyFocusMode-notarize.zip
+          xcrun notarytool submit dist/TinyFocusMode-notarize.zip \
             --apple-id "${APPLE_ID}" \
             --team-id "${TEAM_ID}" \
             --password "${APP_SPECIFIC_PASSWORD}" \
             --wait
-          xcrun stapler staple "dist/Focus Mode.app"
+          xcrun stapler staple "dist/Tiny focus mode.app"
 
       - name: Create DMG
         run: ./scripts/create-dmg.sh
@@ -74,5 +74,5 @@ jobs:
       - name: Upload release assets
         uses: softprops/action-gh-release@v2
         with:
-          files: dist/Focus-Mode-*.dmg
+          files: dist/Tiny-focus-mode-*.dmg
           generate_release_notes: true

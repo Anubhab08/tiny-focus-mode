@@ -26,8 +26,8 @@ if ! xcode-select -p 2>/dev/null | grep -q Xcode.app; then
     exit 1
 fi
 
-APP_PATH="dist/Focus Mode.app"
-ZIP_PATH="dist/FocusMode-notarize.zip"
+APP_PATH="dist/Tiny focus mode.app"
+ZIP_PATH="dist/TinyFocusMode-notarize.zip"
 
 echo "==> Building app..."
 ./build-app.sh
